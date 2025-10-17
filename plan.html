@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annapurna Base Camp Trek - 8-Day Altitude Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Set a specific height for the map container */
+        #map {
+            height: 60vh;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-screen-2xl bg-white rounded-2xl shadow-lg p-6 md:p-8">
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-800 text-center mb-2">Annapurna Base Camp: 8-Day Altitude Plan</h1>
+        <p class="text-center text-gray-500 mb-6">Visualizing the ascent, descent, and key risk management points.</p>
+
+        <!-- Main visual section with Chart and Map -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <div class="relative h-[60vh]">
+                <canvas id="trekChart"></canvas>
+            </div>
+            <div class="rounded-lg overflow-hidden border">
+                 <div id="map" class="w-full bg-red-50 text-red-700 flex items-center justify-center">
+                    <div class="text-center p-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <h3 class="mt-4 text-lg font-semibold text-red-800">Map Loading Failed</h3>
+                        <p class="mt-2 text-sm">A valid Google Maps API key is required to display the map.</p>
+                        <p class="mt-1 text-sm">Please edit the HTML file and replace <strong>"YOUR_API_KEY"</strong> with your personal key.</p>
+                    </div>
+                 </div>
+            </div>
+        </div>
+
+
+        <!-- Legend and Notes Section -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 text-gray-700">
+            <div>
+                <h2 class="text-xl font-semibold mb-3 border-b pb-2">Trek Overview</h2>
+                <ul class="list-disc list-inside space-y-2 mt-3">
+                    <li><span class="inline-block w-4 h-4 bg-yellow-200 border border-yellow-400 mr-2 align-middle"></span> 
+                        <span class="font-semibold">Caution Zone (3,000m+):</span> Increased AMS risk.
+                    </li>
+                    <li><span class="inline-block w-4 h-4 bg-red-200 border border-red-400 mr-2 align-middle"></span> 
+                        <span class="font-semibold">High Risk Zone (3,700m+):</span> Significant AMS/HACE/HAPE risk.
+                    </li>
+                    <li class="pt-2 border-t"><span class="font-semibold">General Actions:</span> Hydrate, easy pace, limit caffeine/alcohol, sleep well.</li>
+                     <li class="pt-2 border-t"><span class="font-semibold">Nightly Self-Check:</span> Above 3,000m, check for headache, nausea, dizziness. If symptoms worsen, rest or descend.</li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold mb-3 border-b pb-2">Key Checkpoints</h2>
+                <ul class="list-disc list-inside space-y-2 mt-3">
+                    <li><span class="font-semibold">Day 4 (Deurali):</span> <span class="text-xs font-medium">First high-risk night.</span> Rest for a day if any AMS symptoms appear. Do not ascend.</li>
+                    <li><span class="font-semibold">Day 5 (Machhapuchhre Base Camp):</span> <span class="text-xs font-medium">High-risk zone.</span> Sleep here. Only proceed to ABC if symptom-free.</li>
+                    <li><span class="font-semibold">Day 6 (ABC):</span> <span class="text-xs font-medium">Max risk.</span> Short visit. Descend immediately if unwell.</li>
+                    <li><span class="font-semibold">Day 7 (Jhinu Danda):</span> <span class="text-xs font-medium">Relaxation.</span> Soak in the hot springs.</li>
+                     <li><span class="font-semibold">Day 8 (Trail End):</span> <span class="text-xs font-medium">Journey Home.</span> Short trek, then Jeep to Pokhara.</li>
+                </ul>
+            </div>
+             <div>
+                <h2 class="text-xl font-semibold mb-3 border-b pb-2">Medication Guide</h2>
+                <ul class="list-disc list-inside space-y-2 mt-3">
+                    <li><span class="font-semibold">Acetazolamide:</span>
+                        <span class="block ml-4 text-sm">For AMS prevention. 125mg twice daily, starting Day 2 night or Day 3 morning. Stop once descending below 3,000m.</span>
+                    </li>
+                    <li><span class="font-semibold">Paracetamol:</span>
+                        <span class="block ml-4 text-sm">For headaches / pain.</span>
+                    </li>
+                    <li><span class="font-semibold">ORS (Optional):</span>
+                        <span class="block ml-4 text-sm">One sachet daily (Day 2-7) to maintain hydration & electrolytes, helping prevent symptoms that mimic AMS.</span>
+                    </li>
+                    <li><span class="font-semibold">Ondansetron:</span>
+                        <span class="block ml-4 text-sm">Anti-nausea.</span>
+                    </li>
+                    <li class="pt-2 border-t"><span class="font-semibold text-red-600">Emergency Only:</span>
+                        <span class="block ml-4"><span class="font-bold">Dexamethasone:</span> For HACE symptoms during evacuation.</span>
+                        <span class="block ml-4"><span class="font-bold">Nifedipine:</span> For HAPE symptoms during evacuation.</span>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold mb-3 border-b pb-2 text-red-600">Altitude Sickness Guide</h2>
+                 <ul class="space-y-2 mt-3">
+                    <li>
+                        <span class="font-semibold">AMS (Mild Sickness):</span>
+                        <span class="block ml-4 text-sm">Headache, plus nausea, dizziness, fatigue. Feels like a hangover.</span>
+                        <span class="block ml-4 text-sm font-medium text-blue-600">Action: Rest, hydrate, do not ascend.</span>
+                    </li>
+                     <li class="pt-2 border-t">
+                        <span class="font-semibold text-red-700">HACE (Brain Swelling):</span>
+                        <span class="block ml-4 text-sm">Confusion, loss of coordination (stumbling), severe headache.</span>
+                         <span class="block ml-4 text-sm font-medium text-red-600">Action: Descend immediately! Emergency.</span>
+                    </li>
+                    <li class="pt-2 border-t">
+                        <span class="font-semibold text-red-700">HAPE (Lung Fluid):</span>
+                        <span class="block ml-4 text-sm">Severe breathlessness at rest, persistent cough (may be wet/gurgling).</span>
+                         <span class="block ml-4 text-sm font-medium text-red-600">Action: Descend immediately! Emergency.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+        <script>
+        const ctx = document.getElementById('trekChart').getContext('2d');
+
+        const trekData = {
+            labels: ['Start (Pokhara)', 'Day 1 (Ghandruk)', 'Day 2 (Chhomrong)', 'Day 3 (Dovan)', 'Day 4 (Deurali)', 'Day 5 (MBC)', 'Day 6 (ABC Peak)', 'Day 6 (Bamboo)', 'Day 7 (Jhinu Danda)', 'Day 8 (Pokhara)'],
+            altitudes: [822, 2012, 2170, 2600, 3230, 3700, 4130, 2310, 1780, 822],
+            points: [
+                { day: 'Start', location: 'Pokhara', altitude: 822, position: { lat: 28.2096, lng: 83.9856 } },
+                { day: 'Day 1', location: 'Ghandruk', altitude: 2012, position: { lat: 28.3742, lng: 83.8103 } },
+                { day: 'Day 2', location: 'Chhomrong', altitude: 2170, position: { lat: 28.4158, lng: 83.8203 } },
+                { day: 'Day 3', location: 'Dovan', altitude: 2600, position: { lat: 28.4594, lng: 83.8553 } },
+                { day: 'Day 4', location: 'Deurali', altitude: 3230, position: { lat: 28.4906, lng: 83.8653 } },
+                { day: 'Day 5', location: 'Machhapuchhre Base Camp (MBC)', altitude: 3700, position: { lat: 28.514, lng: 83.882 } },
+                { day: 'Day 6 (Peak)', location: 'Annapurna Base Camp (ABC)', altitude: 4130, position: { lat: 28.530, lng: 83.880 } },
+                { day: 'Day 6 (Sleep)', location: 'Bamboo', altitude: 2310, position: { lat: 28.4419, lng: 83.8436 } },
+                { day: 'Day 7', location: 'Jhinu Danda', altitude: 1780, position: { lat: 28.3847, lng: 83.8406 } },
+                { day: 'Day 8', location: 'Pokhara', altitude: 822, position: { lat: 28.2096, lng: 83.9856 } },
+            ]
+        };
+
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: trekData.labels,
+                datasets: [{
+                    label: 'Altitude (meters)',
+                    data: trekData.altitudes,
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.1)', // Light fill for the area under the line
+                    fill: true,
+                    tension: 0.3, // Slightly curved line for better visual flow
+                    pointBackgroundColor: (context) => {
+                        const altitude = context.parsed.y;
+                        if (altitude >= 3700) return 'rgb(220, 50, 50)'; // Red for high risk
+                        if (altitude >= 3000) return 'rgb(255, 165, 0)'; // Orange for caution
+                        return 'rgb(75, 192, 192)'; // Default for low risk
+                    },
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(75, 192, 192)',
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Altitude (meters)',
+                            font: {
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            padding: { top: 0, bottom: 10 }
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        }
+                    },
+                    x: {
+                       title: {
+                            display: true,
+                            text: 'Trek Day & Location',
+                            font: {
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            padding: { top: 10, bottom: 0 }
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        },
+                        ticks: {
+                            autoSkip: false, // Ensure all labels are shown if space permits
+                            maxRotation: 45,
+                            minRotation: 45
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                return trekData.points[context[0].dataIndex].day + ': ' + trekData.points[context[0].dataIndex].location;
+                            },
+                            label: function(context) {
+                                return `Altitude: ${context.parsed.y} m`;
+                            }
+                        },
+                         backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                         titleFont: { size: 14, weight: 'bold' },
+                         bodyFont: { size: 12 },
+                         padding: 10,
+                         cornerRadius: 8
+                    },
+                    annotation: {
+                        annotations: {
+                            cautionZone: {
+                                type: 'box', yMin: 3000, yMax: 3700,
+                                backgroundColor: 'rgba(255, 205, 86, 0.1)', borderColor: 'rgba(255, 205, 86, 0.4)', borderWidth: 1,
+                            },
+                            highRiskZone: {
+                                type: 'box', yMin: 3700, yMax: 5000,
+                                backgroundColor: 'rgba(255, 99, 132, 0.1)', borderColor: 'rgba(255, 99, 132, 0.4)', borderWidth: 1,
+                            },
+                            ...trekData.points.reduce((acc, point, index) => {
+                                if (point.altitude > 1000) {
+                                    acc[`label_${index}`] = {
+                                        type: 'label', xValue: index, yValue: point.altitude,
+                                        content: `${point.altitude}m`, backgroundColor: 'rgba(255, 255, 255, 0.7)',
+                                        color: '#333', font: { size: 10, weight: 'bold' },
+                                        yAdjust: -12, xAdjust: 0,
+                                        borderRadius: 4, padding: 4, callout: { enabled: false }
+                                    };
+                                }
+                                return acc;
+                            }, {})
+                        }
+                    }
+                }
+            }
+        });
+        
+        // --- Google Maps Integration ---
+        function initMap() {
+            // This function is called by the Google Maps script once it loads.
+            // If the API key is valid, it will replace the error message with the map.
+            const mapDiv = document.getElementById("map");
+            mapDiv.innerHTML = ''; // Clear the error message
+            mapDiv.classList.remove('bg-red-50', 'text-red-700'); // Remove error styling
+
+            const mapCenter = { lat: 28.4, lng: 83.85 }; // Centered on the trek area
+            const map = new google.maps.Map(mapDiv, {
+                zoom: 12,
+                center: mapCenter,
+                mapTypeId: "terrain",
+            });
+
+            const trekPath = new google.maps.Polyline({
+                path: trekData.points.map(p => p.position),
+                geodesic: true,
+                strokeColor: "#FF0000",
+                strokeOpacity: 0.8,
+                strokeWeight: 2,
+            });
+            trekPath.setMap(map);
+
+            trekData.points.forEach(point => {
+                const marker = new google.maps.Marker({
+                    position: point.position,
+                    map: map,
+                    title: `${point.day}: ${point.location} (${point.altitude}m)`,
+                });
+
+                const infoWindow = new google.maps.InfoWindow({
+                     content: `<h6>${point.location}</h6><p>${point.day}<br>Altitude: ${point.altitude}m</p>`
+                });
+
+                marker.addListener("click", () => {
+                    infoWindow.open(map, marker);
+                });
+            });
+        }
+    </script>
+    
+    <!-- IMPORTANT: Replace "YOUR_API_KEY" with your actual Google Maps API key -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB3tTXPJcPWqT8mYnO83iacMjVBZCv8NW8&callback=initMap"></script>
+
+</body>
+</html>
+
